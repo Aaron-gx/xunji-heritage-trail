@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>油纸伞工坊 · 亲手绘制你的油纸伞</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #F9F5EF;
+  --panel:   #FFFFFF;
+  --paper:   #18120E;
+  --ink:     #F9F5EF;
+  --lacquer:#8B1A0A;
+  --gold:    #C8820A;
+  --gold2:   #E8A820;
+  --jade:    #2A6648;
+  --red:     #8B1A10;
+  --muted:   #7A6E64;
+  --border:  rgba(24,18,14,0.12);
+  --border2: rgba(24,18,14,0.06);
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); }
+
+body {
+  font-family:'Noto Sans SC',sans-serif;
+  color:var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ─── TOPBAR ─── */
+.topbar {
+  position:fixed; top:0; left:0; right:0; height:50px;
+  background:rgba(249,245,239,0.96);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 28px; z-index:200;
+}
+
+.tb-brand {
+  font-family:'Noto Serif SC',serif;
+  font-size:17px; font-weight:700;
+  color:var(--gold2); letter-spacing:2px;
+  display:flex; align-items:center; gap:8px;
+}
+
+.tb-steps { display:flex; align-items:center; gap:0; }
+
+.tb-step {
+  display:flex; align-items:center; gap:7px;
+  padding:5px 14px;
+  font-size:11px; color:rgba(24,18,14,0.35);
+  letter-spacing:1px; cursor:pointer; transition:color 0.3s;
+}
+.tb-step.active { color:var(--gold2); font-weight:500; }
+.tb-step.done   { color:rgba(24,18,14,0.4); }
+
+.tb-step-dot {
+  width:18px; height:18px; border-radius:50%;
+  border:1px solid currentColor;
+  display:flex; align-items:center; justify-content:center;
+  font-size:9px; flex-shrink:0; transition:all 0.3s;
+}
+.tb-step.active .tb-step-dot { background:var(--red); border-color:var(--red); color:#fff; }
+.tb-step.done   .tb-step-dot { background:var(--lacquer); border-color:var(--lacquer); color:#fff; }
+
+.tb-sep { width:20px; height:1px; background:rgba(26,18,8,0.12); }
+
+.tb-right { display:flex; gap:8px; align-items:center; }
+
+.tb-btn {
+  padding:6px 16px;
+  border:1px solid var(--border);
+  border-radius:3px;
+  background:rgba(24,18,14,0.06);
+  color:var(--gold2); font-size:11px; letter-spacing:1px;
+  cursor:pointer; transition:all 0.2s;
+  font-family:'Noto Sans SC',sans-serif;
+}
+.tb-btn:hover { background:rgba(24,18,14,0.08); }
+.tb-btn.primary { background:var(--red); border-color:transparent; color:#fff; }
+.tb-btn.primary:hover { background:#A82010; }
+
+/* ─── 步骤页面 ─── */
+.step-page { display:none; position:fixed; inset:0; top:50px; flex-direction:column; }
+.step-page.active { display:flex; }
+
+.step-header {
+  padding:22px 36px 16px;
+  display:flex; align-items:flex-end; justify-content:space-between;
+  border-bottom:1px solid var(--border2); flex-shrink:0;
+}
+
+.sh-left {}
+.sh-eye  { font-size:10px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; margin-bottom:5px; }
+.sh-title { font-family:'Noto Serif SC',serif; font-size:24px; font-weight:700; color:var(--paper); }
+.sh-right { font-size:12px; color:rgba(24,18,14,0.45); max-width:240px; text-align:right; line-height:1.5; }
+
+.tip-bar {
+  padding:8px 36px;
+  background:rgba(24,18,14,0.04);
+  border-bottom:1px solid var(--border2);
+  font-size:11px; color:rgba(24,18,14,0.45);
+  letter-spacing:0.5px; flex-shrink:0;
+}
+.tip-bar b { color:var(--gold2); font-weight:500; }
+
+.step-body { flex:1; overflow:hidden; display:flex; }
+
+.step-footer {
+  padding:14px 36px;
+  display:flex; align-items:center; justify-content:space-between;
+  border-top:1px solid var(--border2); flex-shrink:0;
+}
+
+.sf-info { font-size:11px; color:var(--muted); letter-spacing:1px; }
+
+.nav-btn {
+  padding:9px 22px; border-radius:3px;
+  font-size:12px; letter-spacing:2px;
+  cursor:pointer; transition:all 0.2s;
+  font-family:'Noto Sans SC',sans-serif;
+}
+.nav-btn.prev { background:transparent; border:1px solid rgba(24,18,14,0.12); color:var(--muted); }
+.nav-btn.prev:hover { border-color:var(--gold); color:var(--gold2); }
+.nav-btn.next { background:var(--red); border:none; color:#fff; }
+.nav-btn.next:hover { background:#A82010; transform:translateY(-1px); }
+
+/* ════════════════════════════
+   选伞型
+════════════════════════════ */
+#s1 .step-body { padding:28px 36px; gap:40px; align-items:flex-start; }
+
+.umbrella-types { width:240px; flex-shrink:0; display:flex; flex-direction:column; gap:12px; }
+
+.ut-card {
+  padding:14px 16px;
+  border:1px solid rgba(24,18,14,0.08);
+  border-radius:6px; cursor:pointer;
+  transition:all 0.25s;
+  background:rgba(255,255,255,0.02);
+}
+.ut-card:hover { border-color:rgba(24,18,14,0.3); background:rgba(24,18,14,0.04); }
+.ut-card.sel { border-color:var(--gold); background:rgba(24,18,14,0.06); }
+.ut-name { font-family:'Noto Serif SC',serif; font-size:15px; font-weight:600; color:var(--paper); margin-bottom:3px; }
+.ut-desc { font-size:11px; color:rgba(24,18,14,0.5); line-height:1.6; }
+
+.bone-opts { margin-top:16px; }
+.bo-label { font-size:10px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin-bottom:8px; }
+.bo-row { display:flex; gap:8px; flex-wrap:wrap; }
+.bo-opt {
+  padding:5px 12px;
+  border:1px solid rgba(24,18,14,0.08);
+  border-radius:20px; font-size:11px;
+  color:rgba(24,18,14,0.5); cursor:pointer; transition:all 0.2s;
+}
+.bo-opt:hover { border-color:var(--gold); color:var(--gold2); }
+.bo-opt.sel   { border-color:var(--gold); color:var(--gold2); background:rgba(24,18,14,0.06); }
+
+.s1-preview { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; }
+
+/* ════════════════════════════
+   选底色纸质
+════════════════════════════ */
+#s2 .step-body { padding:28px 36px; gap:40px; align-items:flex-start; }
+
+.paper-panel { width:260px; flex-shrink:0; }
+.pp-section { margin-bottom:22px; }
+.pp-label { font-size:10px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin-bottom:10px; }
+
+.base-colors { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.bc-swatch {
+  aspect-ratio:1; border-radius:4px;
+  cursor:pointer; border:2px solid transparent;
+  transition:all 0.2s; position:relative;
+}
+.bc-swatch:hover { transform:scale(1.08); }
+.bc-swatch.sel   { border-color:rgba(192,123,26,0.6); transform:scale(1.06); }
+.bc-swatch-name {
+  position:absolute; bottom:-16px; left:50%;
+  transform:translateX(-50%);
+  font-size:9px; color:var(--muted); white-space:nowrap;
+  opacity:0; transition:opacity 0.2s;
+}
+.bc-swatch:hover .bc-swatch-name { opacity:1; }
+
+.texture-opts { display:flex; flex-direction:column; gap:8px; }
+.tex-opt {
+  padding:10px 12px;
+  border:1px solid rgba(24,18,14,0.1);
+  border-radius:4px; cursor:pointer; transition:all 0.2s;
+  display:flex; align-items:center; gap:10px;
+}
+.tex-opt:hover { border-color:rgba(24,18,14,0.25); }
+.tex-opt.sel   { border-color:var(--gold); background:rgba(24,18,14,0.06); }
+.tex-icon { font-size:18px; }
+.tex-name { font-size:12px; color:var(--paper); margin-bottom:2px; }
+.tex-desc { font-size:10px; color:var(--muted); }
+
+.s2-preview { flex:1; display:flex; align-items:center; justify-content:center; }
+
+/* ════════════════════════════
+   绘图（核心）
+════════════════════════════ */
+#s3 .step-body { gap:0; overflow:hidden; }
+
+/* 左侧工具栏 */
+.tool-sidebar {
+  width:64px; flex-shrink:0;
+  background:var(--panel);
+  border-right:1px solid var(--border2);
+  display:flex; flex-direction:column;
+  align-items:center; padding:12px 0; gap:4px;
+  overflow-y:auto;
+}
+
+.tool-btn {
+  width:44px; height:44px; border-radius:6px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  cursor:pointer; transition:all 0.2s; gap:3px;
+  border:1px solid transparent;
+}
+.tool-btn:hover { background:rgba(24,18,14,0.06); border-color:rgba(24,18,14,0.12); }
+.tool-btn.active { background:rgba(24,18,14,0.08); border-color:var(--gold); }
+.tool-btn .ti { font-size:16px; }
+.tool-btn .tl { font-size:8px; color:var(--muted); letter-spacing:0.5px; }
+.tool-btn.active .tl { color:var(--gold2); }
+
+.tool-sep { width:36px; height:1px; background:var(--border2); margin:4px 0; flex-shrink:0; }
+
+/* 颜色面板（工具栏下方） */
+.color-dots { display:flex; flex-direction:column; gap:6px; align-items:center; padding:8px 0; }
+.color-dot-btn {
+  width:28px; height:28px; border-radius:50%;
+  cursor:pointer; border:2px solid transparent;
+  transition:all 0.2s; flex-shrink:0;
+}
+.color-dot-btn:hover { transform:scale(1.1); }
+.color-dot-btn.active { border-color:#18120E; transform:scale(1.12); }
+
+/* 画布区域 */
+.canvas-area {
+  flex:1; position:relative;
+  display:flex; flex-direction:column;
+  overflow:hidden; background:var(--bg);
+}
+
+.canvas-wrap {
+  flex:1; position:relative;
+  display:flex; align-items:center; justify-content:center;
+}
+
+#drawCanvas {
+  position:absolute;
+  cursor:crosshair;
+  touch-action:none;
+}
+
+#bgCanvas { position:absolute; pointer-events:none; }
+#guideCanvas { position:absolute; pointer-events:none; }
+
+.canvas-status {
+  position:absolute; bottom:8px; left:50%;
+  transform:translateX(-50%);
+  font-size:10px; color:rgba(24,18,14,0.35);
+  letter-spacing:1px; pointer-events:none;
+}
+
+/* 右侧预览面板 */
+.preview-panel {
+  width:240px; flex-shrink:0;
+  background:var(--panel);
+  border-left:1px solid var(--border2);
+  display:flex; flex-direction:column;
+  overflow-y:auto;
+}
+
+.pp-title {
+  padding:12px 16px;
+  font-size:10px; letter-spacing:2px; color:var(--muted);
+  text-transform:uppercase;
+  border-bottom:1px solid var(--border2);
+}
+
+.umbrella-3d-wrap {
+  padding:16px;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+}
+
+.pp-sub { font-size:10px; color:rgba(24,18,14,0.35); text-align:center; letter-spacing:1px; }
+
+/* 底部笔刷控制 */
+.brush-bar {
+  height:48px; flex-shrink:0;
+  border-top:1px solid var(--border2);
+  background:var(--panel);
+  display:flex; align-items:center;
+  padding:0 16px; gap:20px;
+}
+
+.bb-group { display:flex; align-items:center; gap:8px; }
+.bb-label { font-size:10px; color:var(--muted); letter-spacing:1px; white-space:nowrap; }
+.bb-slider {
+  width:80px; height:3px; border-radius:2px;
+  -webkit-appearance:none; appearance:none;
+  background:linear-gradient(90deg,rgba(26,18,8,0.3),var(--gold));
+  cursor:pointer; outline:none;
+}
+.bb-slider::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  width:12px; height:12px; border-radius:50%;
+  background:var(--gold2); cursor:pointer;
+}
+.bb-val { font-size:11px; font-family:monospace; color:var(--muted); min-width:24px; }
+
+.bb-colors { display:flex; gap:6px; margin-left:8px; }
+.bb-color {
+  width:22px; height:22px; border-radius:50%;
+  cursor:pointer; border:1.5px solid transparent;
+  transition:all 0.2s; flex-shrink:0;
+}
+.bb-color.active { border-color:#18120E; transform:scale(1.15); }
+
+.bb-action {
+  margin-left:auto;
+  padding:6px 14px;
+  border:1px solid rgba(26,18,8,0.3);
+  border-radius:3px;
+  background:transparent; color:var(--gold);
+  font-size:11px; letter-spacing:1px;
+  cursor:pointer; transition:all 0.2s;
+  font-family:'Noto Sans SC',sans-serif;
+}
+.bb-action:hover { background:rgba(24,18,14,0.1); }
+
+/* ════════════════════════════
+   贴纸与题字
+════════════════════════════ */
+#s4 .step-body { padding:24px 36px; gap:32px; overflow-y:auto; }
+
+.decor-left { width:240px; flex-shrink:0; }
+
+.dl-section { margin-bottom:20px; }
+.dl-label { font-size:10px; letter-spacing:2px; color:var(--muted); text-transform:uppercase; margin-bottom:10px; }
+
+.sticker-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+.stk {
+  aspect-ratio:1; border-radius:4px;
+  border:1px solid rgba(26,18,8,0.12);
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px; cursor:pointer;
+  transition:all 0.2s; background:rgba(255,255,255,0.02);
+}
+.stk:hover { border-color:var(--gold); background:rgba(24,18,14,0.06); transform:scale(1.08); }
+
+.text-field {
+  width:100%; padding:8px 10px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(24,18,14,0.08);
+  border-radius:4px; color:var(--paper);
+  font-size:14px; font-family:'Noto Serif SC',serif;
+  outline:none; transition:border-color 0.2s;
+  letter-spacing:2px; margin-bottom:8px;
+}
+.text-field:focus { border-color:var(--gold); }
+.text-field::placeholder { color:rgba(24,18,14,0.25); }
+
+.tf-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+.tf-opt {
+  padding:4px 9px; border:1px solid rgba(24,18,14,0.1);
+  border-radius:3px; font-size:10px;
+  color:rgba(24,18,14,0.5); cursor:pointer; transition:all 0.2s;
+}
+.tf-opt:hover { border-color:var(--gold); color:var(--gold2); }
+.tf-opt.sel   { border-color:var(--gold); color:var(--gold2); background:rgba(24,18,14,0.06); }
+
+.add-btn {
+  width:100%; padding:7px;
+  border:1px solid rgba(26,18,8,0.25);
+  border-radius:3px; background:transparent;
+  color:var(--gold); font-size:11px; letter-spacing:1px;
+  cursor:pointer; transition:all 0.2s;
+  font-family:'Noto Sans SC',sans-serif;
+}
+.add-btn:hover { background:rgba(26,18,8,0.12); }
+
+.oil-btn {
+  width:100%; padding:10px;
+  background:linear-gradient(135deg,rgba(26,107,90,0.4),rgba(26,107,90,0.2));
+  border:1px solid rgba(26,153,120,0.4);
+  border-radius:4px; color:#0B5E47;
+  font-size:12px; letter-spacing:2px;
+  cursor:pointer; transition:all 0.2s;
+  font-family:'Noto Serif SC',serif; font-weight:600;
+  margin-top:4px;
+}
+.oil-btn:hover { background:rgba(26,107,90,0.5); }
+
+.decor-canvas-wrap {
+  flex:1; display:flex; align-items:center; justify-content:center; position:relative;
+}
+
+.drag-item {
+  position:absolute; cursor:move; user-select:none;
+  z-index:10; transition:filter 0.2s;
+}
+.drag-item:hover { filter:drop-shadow(0 0 6px rgba(26,18,8,0.6)); }
+
+.drag-sticker { font-size:28px; }
+.drag-text {
+  font-family:'Noto Serif SC',serif;
+  font-size:16px; color:rgba(42,26,10,0.75);
+  writing-mode:vertical-rl; letter-spacing:3px;
+  line-height:1.2;
+}
+
+/* ════════════════════════════
+   上桐油 & 下载
+════════════════════════════ */
+#s5 .step-body { padding:32px 48px; gap:48px; align-items:flex-start; }
+
+.final-display { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; }
+
+.final-actions { width:280px; flex-shrink:0; }
+
+.fa-title { font-family:'Noto Serif SC',serif; font-size:22px; font-weight:700; color:var(--paper); margin-bottom:6px; }
+.fa-sub   { font-size:12px; color:var(--muted); line-height:1.8; margin-bottom:24px; }
+
+.dl-btns { display:flex; flex-direction:column; gap:10px; margin-bottom:28px; }
+
+.dl-b {
+  padding:13px 18px; border-radius:4px;
+  font-size:12px; letter-spacing:1px;
+  cursor:pointer; transition:all 0.2s;
+  display:flex; align-items:center; gap:10px;
+  font-family:'Noto Sans SC',sans-serif;
+}
+.dl-b.p { background:var(--red); border:none; color:#fff; }
+.dl-b.p:hover { background:#A82010; transform:translateY(-1px); }
+.dl-b.s { background:rgba(24,18,14,0.06); border:1px solid rgba(26,18,8,0.3); color:var(--gold2); }
+.dl-b.s:hover { background:rgba(24,18,14,0.08); transform:translateY(-1px); }
+.dl-b-icon { font-size:16px; }
+.dl-b-text strong { display:block; margin-bottom:2px; font-size:13px; }
+.dl-b-text span   { font-size:10px; opacity:0.6; }
+
+.share-info {
+  padding:14px; background:rgba(24,18,14,0.04);
+  border:1px solid var(--border2); border-radius:4px;
+  font-size:11px; color:rgba(24,18,14,0.5); line-height:1.85;
+}
+
+/* 桐油动画 */
+.oil-overlay {
+  position:fixed; inset:0; z-index:300;
+  background:rgba(8,6,4,0.94);
+  display:none; align-items:center; justify-content:center;
+  flex-direction:column; gap:18px;
+}
+.oil-overlay.show { display:flex; }
+.oil-text {
+  font-family:'Noto Serif SC',serif;
+  font-size:18px; color:var(--gold); letter-spacing:4px;
+}
+.oil-sub { font-size:12px; color:rgba(24,18,14,0.35); letter-spacing:2px; }
+
+/* 油光滤镜 */
+.oil-sheen {
+  position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:linear-gradient(135deg,
+    rgba(255,255,255,0) 0%,
+    rgba(255,255,255,0.06) 30%,
+    rgba(255,255,255,0.12) 50%,
+    rgba(255,255,255,0.06) 70%,
+    rgba(255,255,255,0) 100%);
+  opacity:0; transition:opacity 0.8s;
+}
+.oil-sheen.show { opacity:1; }
+</style>
+</head>
+<body>
+
+<!-- 桐油动画 -->
+<div class="oil-overlay" id="oilOverlay">
+  <div style="font-size:52px">☂️</div>
+  <div class="oil-text">正在刷涂桐油…</div>
+  <div class="oil-sub">桐油渗透纸面，色彩愈发通透饱和</div>
+</div>
+
+<!-- 顶栏 -->
+<div class="topbar">
+  <div class="tb-brand">☂️ 油纸伞工坊</div>
+  <div class="tb-steps" id="tbSteps">
+    <div class="tb-step active" onclick="go(1)"><div class="tb-step-dot">1</div>选伞型</div>
+    <div class="tb-sep"></div>
+    <div class="tb-step" onclick="go(2)"><div class="tb-step-dot">2</div>底色纸质</div>
+    <div class="tb-sep"></div>
+    <div class="tb-step" onclick="go(3)"><div class="tb-step-dot">3</div>绘制图案</div>
+    <div class="tb-sep"></div>
+    <div class="tb-step" onclick="go(4)"><div class="tb-step-dot">4</div>添加装饰</div>
+    <div class="tb-sep"></div>
+    <div class="tb-step" onclick="go(5)"><div class="tb-step-dot">5</div>上桐油·完成</div>
+  </div>
+  <div class="tb-right">
+    <button class="tb-btn" onclick="clearDraw()">清空画布</button>
+    <button class="tb-btn primary" onclick="go(5)">预览完成</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     选伞型
+═══════════════════════════ -->
+<div class="step-page active" id="s1">
+  <div class="step-header">
+    <div>
+      <div class="sh-eye">第一步</div>
+      <div class="sh-title">选择伞型与骨架</div>
+    </div>
+    <div class="sh-right">伞骨数量决定伞面的分格方式，骨数越多图案越细腻。经典款以16骨最为常见。</div>
+  </div>
+  <div class="tip-bar">选择伞型后，伞骨将成为你绘图时的参考框架</div>
+
+  <div class="step-body">
+    <div class="umbrella-types">
+      <div class="ut-card sel" onclick="selType('classic',this)">
+        <div class="ut-name">经典圆伞</div>
+        
+        <div class="ut-desc">最传统的油纸伞形制，圆满饱满，16骨对称，图案呈现最为完整均匀。</div>
+      </div>
+      <div class="ut-card" onclick="selType('pagoda',this)">
+        <div class="ut-name">宫廷高顶</div>
+        
+        <div class="ut-desc">伞顶更高，线条更挺拔，有宫廷仪典感，24骨更细腻，适合复杂花纹。</div>
+      </div>
+      <div class="ut-card" onclick="selType('flat',this)">
+        <div class="ut-name">扁圆浅碟</div>
+        
+        <div class="ut-desc">伞面更宽更平，类似和伞风格，展开后可充分展示大面积图案构图。</div>
+      </div>
+
+      <div class="bone-opts">
+        <div class="bo-label">伞骨数量</div>
+        <div class="bo-row">
+          <div class="bo-opt sel" onclick="selBone(12,this)">12骨</div>
+          <div class="bo-opt" onclick="selBone(16,this)">16骨</div>
+          <div class="bo-opt" onclick="selBone(24,this)">24骨</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s1-preview">
+      <canvas id="previewUmbrella1" width="320" height="300"
+              style="filter:drop-shadow(0 8px 32px rgba(0,0,0,0.5))"></canvas>
+      <div style="font-size:11px;color:var(--muted);letter-spacing:1px" id="s1StatusText">
+        经典圆伞 · 12骨 · 正在预览
+      </div>
+    </div>
+  </div>
+
+  <div class="step-footer">
+    <div class="sf-info">第 1 步 / 共 5 步</div>
+    <button class="nav-btn next" onclick="go(2)">下一步：选底色纸质 →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     底色纸质
+═══════════════════════════ -->
+<div class="step-page" id="s2">
+  <div class="step-header">
+    <div>
+      <div class="sh-eye">第二步</div>
+      <div class="sh-title">选择底色与纸质</div>
+    </div>
+    <div class="sh-right">底色是绘图的背景，纸质影响色彩的渗透效果与最终质感。传统以白色云龙纸最为常见。</div>
+  </div>
+  <div class="tip-bar">底色将成为伞面背景，纸质影响绘制时笔触的晕染效果</div>
+
+  <div class="step-body">
+    <div class="paper-panel">
+      <div class="pp-section">
+        <div class="pp-label">伞面底色</div>
+        <div class="base-colors" id="baseColors"></div>
+      </div>
+      <div class="pp-section">
+        <div class="pp-label">纸张材质</div>
+        <div class="texture-opts" id="textureOpts"></div>
+      </div>
+    </div>
+    <div class="s2-preview">
+      <canvas id="previewUmbrella2" width="340" height="320"
+              style="filter:drop-shadow(0 8px 32px rgba(0,0,0,0.5))"></canvas>
+    </div>
+  </div>
+
+  <div class="step-footer">
+    <button class="nav-btn prev" onclick="go(1)">← 返回</button>
+    <div class="sf-info">第 2 步 / 共 5 步</div>
+    <button class="nav-btn next" onclick="go(3)">下一步：绘制图案 →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     绘图
+═══════════════════════════ -->
+<div class="step-page" id="s3">
+  <div class="step-header">
+    <div>
+      <div class="sh-eye">第三步</div>
+      <div class="sh-title">绘制图案</div>
+    </div>
+    <div class="sh-right">在展开的扇形伞面上自由绘制，右侧实时预览立体效果。选择图案也可一键铺满。</div>
+  </div>
+  <div class="tip-bar">
+    <b>左侧工具栏</b>切换笔刷 · 底部调整粗细与颜色 · <b>右侧</b>实时预览立体伞效果
+  </div>
+
+  <div class="step-body">
+    <!-- 工具栏 -->
+    <div class="tool-sidebar">
+      <div class="tool-btn active" id="tb-brush" onclick="setTool('brush',this)" title="水墨笔">
+        <span class="ti">🖌️</span><span class="tl">水墨</span>
+      </div>
+      <div class="tool-btn" id="tb-ink" onclick="setTool('ink',this)" title="工笔">
+        <span class="ti">✒️</span><span class="tl">工笔</span>
+      </div>
+      <div class="tool-btn" id="tb-wash" onclick="setTool('wash',this)" title="晕染">
+        <span class="ti">💧</span><span class="tl">晕染</span>
+      </div>
+      <div class="tool-sep"></div>
+      <div class="tool-btn" id="tb-eraser" onclick="setTool('eraser',this)" title="橡皮">
+        <span class="ti">🧹</span><span class="tl">橡皮</span>
+      </div>
+      <div class="tool-sep"></div>
+      <!-- 预设图案 -->
+      <div class="tool-btn" onclick="stampPattern('plum')" title="梅花">
+        <span class="ti">🌸</span><span class="tl">梅花</span>
+      </div>
+      <div class="tool-btn" onclick="stampPattern('bamboo')" title="竹节">
+        <span class="ti">🎋</span><span class="tl">竹节</span>
+      </div>
+      <div class="tool-btn" onclick="stampPattern('lotus')" title="荷花">
+        <span class="ti">🪷</span><span class="tl">荷花</span>
+      </div>
+      <div class="tool-btn" onclick="stampPattern('wave')" title="水波">
+        <span class="ti">🌊</span><span class="tl">水波</span>
+      </div>
+      <div class="tool-btn" onclick="stampPattern('cloud')" title="祥云">
+        <span class="ti">☁️</span><span class="tl">祥云</span>
+      </div>
+      <div class="tool-btn" onclick="stampPattern('dragon')" title="龙纹">
+        <span class="ti">🐉</span><span class="tl">龙纹</span>
+      </div>
+    </div>
+
+    <!-- 画布区 -->
+    <div class="canvas-area">
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="bgCanvas"></canvas>
+        <canvas id="drawCanvas"></canvas>
+        <canvas id="guideCanvas"></canvas>
+        <div class="canvas-status" id="canvasStatus">在扇形区域内绘制图案</div>
+      </div>
+      <div class="brush-bar">
+        <div class="bb-group">
+          <span class="bb-label">笔触</span>
+          <input type="range" class="bb-slider" id="brushSz" min="2" max="40" value="8" oninput="updateBrush()">
+          <span class="bb-val" id="brushSzVal">8</span>
+        </div>
+        <div class="bb-group">
+          <span class="bb-label">透明</span>
+          <input type="range" class="bb-slider" id="brushAlpha" min="10" max="100" value="85" oninput="updateBrush()">
+          <span class="bb-val" id="brushAlphaVal">85%</span>
+        </div>
+        <div class="bb-colors" id="bbColors"></div>
+        <button class="bb-action" onclick="undoDraw()">↩ 撤销</button>
+        <button class="bb-action" onclick="clearDraw()">清空</button>
+      </div>
+    </div>
+
+    <!-- 预览面板 -->
+    <div class="preview-panel">
+      <div class="pp-title">实时立体预览</div>
+      <div class="umbrella-3d-wrap">
+        <canvas id="preview3D" width="200" height="210"
+                style="filter:drop-shadow(0 6px 20px rgba(0,0,0,0.5))"></canvas>
+        <div class="pp-sub">平面绘制 → 立体映射</div>
+      </div>
+      <div style="padding:12px 16px; border-top:1px solid var(--border2);">
+        <div style="font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:10px">当前颜色</div>
+        <div id="currentColorPreview" style="width:100%;height:24px;border-radius:3px;border:1px solid var(--border);transition:background 0.3s"></div>
+        <div style="margin-top:10px;font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:8px">更多颜色</div>
+        <div id="extraColors" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step-footer">
+    <button class="nav-btn prev" onclick="go(2)">← 返回</button>
+    <div class="sf-info">第 3 步 / 共 5 步</div>
+    <button class="nav-btn next" onclick="go(4)">下一步：添加装饰 →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     装饰
+═══════════════════════════ -->
+<div class="step-page" id="s4">
+  <div class="step-header">
+    <div>
+      <div class="sh-eye">第四步</div>
+      <div class="sh-title">添加装饰</div>
+    </div>
+    <div class="sh-right">贴上祝福图案，题写诗句或名字，最后刷上桐油，油纸伞便告完成。</div>
+  </div>
+  <div class="tip-bar">点击贴纸添加到伞面 · <b>拖动</b>调整位置 · 输入文字后点击加入</div>
+
+  <div class="step-body">
+    <div class="decor-left">
+      <div class="dl-section">
+        <div class="dl-label">吉祥贴纸</div>
+        <div class="sticker-grid" id="stickerGrid4"></div>
+      </div>
+      <div class="dl-section">
+        <div class="dl-label">题字</div>
+        <input class="text-field" id="tf4" placeholder="题写诗句或祝语" maxlength="6">
+        <div class="tf-row" id="tfFonts"></div>
+        <button class="add-btn" onclick="addDecorText()">+ 加入伞面</button>
+      </div>
+      <div class="dl-section">
+        <div class="dl-label" style="margin-bottom:6px">上桐油</div>
+        <button class="oil-btn" onclick="applyOil()">🪣 刷涂桐油</button>
+        <div style="font-size:10px;color:rgba(24,18,14,0.35);margin-top:6px;line-height:1.6;letter-spacing:0.5px">
+          桐油可使颜色更饱和通透，同时具有防水防潮效果，是油纸伞最后的工序。
+        </div>
+      </div>
+    </div>
+
+    <div class="decor-canvas-wrap" id="dcWrap">
+      <canvas id="s4Canvas" width="380" height="420"
+              style="filter:drop-shadow(0 12px 40px rgba(0,0,0,0.5));position:relative;z-index:1"></canvas>
+      <div class="oil-sheen" id="oilSheen"></div>
+      <div id="decorLayer4" style="position:absolute;inset:0;pointer-events:none;z-index:2"></div>
+    </div>
+  </div>
+
+  <div class="step-footer">
+    <button class="nav-btn prev" onclick="go(3)">← 返回</button>
+    <div class="sf-info">第 4 步 / 共 5 步</div>
+    <button class="nav-btn next" onclick="go(5)">完成制作 →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════
+     完成下载
+═══════════════════════════ -->
+<div class="step-page" id="s5">
+  <div class="step-header">
+    <div>
+      <div class="sh-eye">第五步</div>
+      <div class="sh-title">你的油纸伞完成了</div>
+    </div>
+    <div class="sh-right">每一把油纸伞都是独特的手作艺术品，图案与色彩由你亲手绘制，世界上没有另一把完全相同的。</div>
+  </div>
+
+  <div class="step-body">
+    <div class="final-display">
+      <canvas id="finalUmbrella" width="380" height="420"
+              style="filter:drop-shadow(0 20px 60px rgba(0,0,0,0.6))"></canvas>
+      <div style="font-size:11px;color:var(--muted);letter-spacing:2px">你的油纸伞 · 独一无二</div>
+    </div>
+
+    <div class="final-actions">
+      <div class="fa-title">下载你的作品</div>
+      <div class="fa-sub">
+        图案由你亲手绘制，每一笔都是你的创作。下载保存，或分享给朋友。
+      </div>
+
+      <div class="dl-btns">
+        <button class="dl-b p" onclick="dlFinal('hd')">
+          <span class="dl-b-icon">⬇</span>
+          <div class="dl-b-text"><strong>下载高清图</strong><span>2400×2400px · 适合打印</span></div>
+        </button>
+        <button class="dl-b s" onclick="dlFinal('flat')">
+          <span class="dl-b-icon">🖼</span>
+          <div class="dl-b-text"><strong>下载展开图</strong><span>扇形平面展开 · 适合二次创作</span></div>
+        </button>
+        <button class="dl-b s" onclick="dlFinal('share')">
+          <span class="dl-b-icon">📤</span>
+          <div class="dl-b-text"><strong>生成分享卡</strong><span>带「我的油纸伞」水印</span></div>
+        </button>
+      </div>
+
+      <div class="share-info">
+        ☂️ 这把油纸伞由我亲手绘制<br>
+        伞型：<span id="fi-type">经典圆伞</span> · <span id="fi-bone">12</span>骨<br>
+        非遗手工艺 · 油纸伞工坊 · 寻迹平台
+      </div>
+    </div>
+  </div>
+
+  <div class="step-footer">
+    <button class="nav-btn prev" onclick="go(4)">← 修改装饰</button>
+    <div class="sf-info">制作完成！</div>
+    <button class="nav-btn next" onclick="restart()">再做一把 →</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   全局状态
+═══════════════════════════════════════ */
+const S = {
+  umbType:   'classic',
+  bones:     12,
+  baseColor: '#F5EDD8',
+  texture:   'yunlong',
+  oilApplied: false,
+  paintHistory: [],
+  drawColor: '#8B1A10',
+  brushSize: 8,
+  brushAlpha: 0.85,
+  tool: 'brush',
+  drawData: null,
+};
+
+let currentStep = 1;
+
+/* ═══════════════════════════════════════
+   步骤导航
+═══════════════════════════════════════ */
+function go(n) {
+  document.getElementById('s'+currentStep).classList.remove('active');
+  document.getElementById('s'+n).classList.add('active');
+  currentStep = n;
+  updateNav();
+  if (n === 3) initDrawCanvas();
+  if (n === 2) drawPreview2();
+  if (n === 4) renderS4();
+  if (n === 5) renderFinal5();
+}
+
+function updateNav() {
+  document.querySelectorAll('.tb-step').forEach((el,i) => {
+    el.classList.remove('active','done');
+    if (i+1 === currentStep) el.classList.add('active');
+    if (i+1 < currentStep)  el.classList.add('done');
+  });
+}
+
+/* ═══════════════════════════════════════
+   伞型
+═══════════════════════════════════════ */
+function selType(t, el) {
+  S.umbType = t;
+  document.querySelectorAll('.ut-card').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+  drawPreview1();
+}
+
+function selBone(n, el) {
+  S.bones = n;
+  document.querySelectorAll('.bo-opt').forEach(e => e.classList.remove('sel'));
+  el.classList.add('sel');
+  drawPreview1();
+}
+
+function drawPreview1() {
+  const cv = document.getElementById('previewUmbrella1');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  drawUmbrellaShape(ctx, cv.width/2, cv.height*0.48, cv.width*0.44,
+    S.baseColor || '#F5EDD8', null, S.bones, S.umbType, false);
+
+  const names = { classic:'经典圆伞', pagoda:'宫廷高顶', flat:'扁圆浅碟' };
+  document.getElementById('s1StatusText').textContent =
+    `${names[S.umbType]} · ${S.bones}骨 · 正在预览`;
+}
+
+function drawUmbrellaShape(ctx, cx, cy, r, baseColor, drawImgData, bones, type, withOil) {
+  ctx.save();
+
+  // 伞面剪切路径
+  ctx.beginPath();
+  if (type === 'flat') {
+    ctx.ellipse(cx, cy, r, r * 0.55, 0, 0, Math.PI * 2);
+  } else if (type === 'pagoda') {
+    // 高顶伞：拱形
+    for (let a = 0; a <= Math.PI * 2; a += 0.05) {
+      const pr = r * (0.85 + 0.15 * Math.pow(Math.sin(a), 2));
+      const vx = cx + Math.cos(a) * pr;
+      const vy = cy + Math.sin(a) * pr * 0.65;
+      if (a === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+    }
+  } else {
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+  }
+  ctx.closePath();
+  ctx.clip();
+
+  // 底色
+  ctx.fillStyle = baseColor;
+  ctx.fill();
+
+  // 绘图数据
+  if (drawImgData) {
+    const tmp = document.createElement('canvas');
+    tmp.width = drawImgData.width || 2; tmp.height = drawImgData.height || 2;
+    const tctx = tmp.getContext('2d');
+    tctx.putImageData(drawImgData, 0, 0);
+    ctx.save();
+    ctx.globalAlpha = withOil ? 1 : 0.92;
+    ctx.drawImage(tmp, cx - r, cy - r, r*2, r*2);
+    ctx.restore();
+  }
+
+  // 桐油光泽
+  if (withOil) {
+    const g = ctx.createRadialGradient(cx - r*0.2, cy - r*0.2, 0, cx, cy, r);
+    g.addColorStop(0, 'rgba(255,220,150,0.18)');
+    g.addColorStop(0.5,'rgba(255,200,80,0.06)');
+    g.addColorStop(1, 'rgba(255,220,150,0.12)');
+    ctx.fillStyle = g;
+    ctx.fill();
+  }
+
+  ctx.restore();
+
+  // 伞骨线
+  ctx.save();
+  ctx.globalAlpha = 0.3;
+  for (let i = 0; i < bones; i++) {
+    const angle = (i / bones) * Math.PI * 2;
+    let endX, endY;
+    if (type === 'flat') {
+      endX = cx + Math.cos(angle) * r;
+      endY = cy + Math.sin(angle) * r * 0.55;
+    } else if (type === 'pagoda') {
+      const pr = r * (0.85 + 0.15 * Math.pow(Math.sin(angle), 2));
+      endX = cx + Math.cos(angle) * pr;
+      endY = cy + Math.sin(angle) * pr * 0.65;
+    } else {
+      endX = cx + Math.cos(angle) * r;
+      endY = cy + Math.sin(angle) * r;
+    }
+    ctx.strokeStyle = 'rgba(120,80,20,0.5)';
+    ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(endX, endY);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // 伞边
+  ctx.save();
+  ctx.strokeStyle = 'rgba(180,130,40,0.4)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  if (type === 'flat') {
+    ctx.ellipse(cx, cy, r, r*0.55, 0, 0, Math.PI*2);
+  } else if (type === 'pagoda') {
+    for (let a = 0; a <= Math.PI * 2; a += 0.05) {
+      const pr = r * (0.85 + 0.15 * Math.pow(Math.sin(a), 2));
+      const vx = cx + Math.cos(a) * pr;
+      const vy = cy + Math.sin(a) * pr * 0.65;
+      if (a === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy);
+    }
+  } else {
+    ctx.arc(cx, cy, r, 0, Math.PI*2);
+  }
+  ctx.closePath();
+  ctx.stroke();
+  ctx.restore();
+
+  // 伞柄
+  ctx.save();
+  const handleLen = 70;
+  const bottomY = type === 'flat' ? cy + r*0.55 : type === 'pagoda' ? cy + r*0.65 : cy + r;
+  const grd = ctx.createLinearGradient(cx-4, bottomY, cx+4, bottomY+handleLen);
+  grd.addColorStop(0,   '#6B4A10');
+  grd.addColorStop(0.5, '#A87828');
+  grd.addColorStop(1,   '#6B4A10');
+  ctx.fillStyle = grd;
+  ctx.beginPath();
+  ctx.roundRect(cx-4, bottomY - 5, 8, handleLen+5, 3);
+  ctx.fill();
+
+  // 伞柄弯钩
+  ctx.strokeStyle = '#8B6020';
+  ctx.lineWidth = 6;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.arc(cx - 10, bottomY + handleLen, 10, 0, Math.PI * 0.8);
+  ctx.stroke();
+  ctx.restore();
+
+  // 顶珠
+  ctx.save();
+  const topY = type === 'flat' ? cy - r*0.55 : type === 'pagoda' ? cy - r*0.65 : cy - r;
+  ctx.fillStyle = '#C8820A';
+  ctx.beginPath();
+  ctx.arc(cx, topY, 5, 0, Math.PI*2);
+  ctx.fill();
+  ctx.strokeStyle = '#E8A820';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.restore();
+}
+
+/* ═══════════════════════════════════════
+   底色纸质
+═══════════════════════════════════════ */
+const BASE_COLORS = [
+  { name:'宣白',   c:'#F5EDD8' }, { name:'米黄',   c:'#EDD89C' },
+  { name:'淡粉',   c:'#F0D8D0' }, { name:'天青',   c:'#C8E0E8' },
+  { name:'嫩绿',   c:'#D0E8C0' }, { name:'浅紫',   c:'#E0D0E8' },
+  { name:'朱砂',   c:'#E8C0B0' }, { name:'墨灰',   c:'#C8C0B0' },
+];
+
+const TEXTURES = [
+  { id:'yunlong',  icon:'📜', name:'云龙纸', desc:'传统手工纸，纤维感强' },
+  { id:'cotton',   icon:'🧻', name:'棉纸',   desc:'质地柔软，渗色自然' },
+  { id:'silk',     icon:'🎋', name:'绸纸',   desc:'丝绸感，颜色鲜亮通透' },
+];
+
+function initStep2() {
+  const bc = document.getElementById('baseColors');
+  bc.innerHTML = '';
+  BASE_COLORS.forEach(c => {
+    const d = document.createElement('div');
+    d.className = 'bc-swatch' + (c.c === S.baseColor ? ' sel' : '');
+    d.style.background = c.c;
+    d.innerHTML = `<div class="bc-swatch-name">${c.name}</div>`;
+    d.onclick = () => {
+      S.baseColor = c.c;
+      document.querySelectorAll('.bc-swatch').forEach(x => x.classList.remove('sel'));
+      d.classList.add('sel');
+      drawPreview2();
+    };
+    bc.appendChild(d);
+  });
+
+  const to = document.getElementById('textureOpts');
+  to.innerHTML = '';
+  TEXTURES.forEach(t => {
+    const d = document.createElement('div');
+    d.className = 'tex-opt' + (t.id === S.texture ? ' sel' : '');
+    d.innerHTML = `<span class="tex-icon">${t.icon}</span><div><div class="tex-name">${t.name}</div><div class="tex-desc">${t.desc}</div></div>`;
+    d.onclick = () => {
+      S.texture = t.id;
+      document.querySelectorAll('.tex-opt').forEach(x => x.classList.remove('sel'));
+      d.classList.add('sel');
+      drawPreview2();
+    };
+    to.appendChild(d);
+  });
+}
+
+function drawPreview2() {
+  const cv = document.getElementById('previewUmbrella2');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  drawUmbrellaShape(ctx, cv.width/2, cv.height*0.44, cv.width*0.42,
+    S.baseColor, null, S.bones, S.umbType, false);
+}
+
+/* ═══════════════════════════════════════
+   绘图
+═══════════════════════════════════════ */
+const DRAW_COLORS = [
+  '#8B1A10','#C84010','#D4920C','#A87028',
+  '#2A6648','#1A5A8A','#5A2D8A','#1A1A1A',
+  '#E8D0A0','#FFFFFF','#D4607A','#6A3A2A',
+];
+
+let drawCtx, bgCtx, guideCtx;
+let drawW, drawH;
+let isDrawing3 = false;
+let lastPt = null;
+let undoStack = [];
+
+function initDrawCanvas() {
+  const wrap = document.getElementById('canvasWrap');
+  const rect = wrap.getBoundingClientRect();
+  drawW = Math.min(rect.width - 20, rect.height - 20, 520);
+  drawH = drawW;
+
+  ['bgCanvas','drawCanvas','guideCanvas'].forEach(id => {
+    const cv = document.getElementById(id);
+    cv.width = drawW; cv.height = drawH;
+    cv.style.width  = drawW + 'px';
+    cv.style.height = drawH + 'px';
+    cv.style.position = 'absolute';
+  });
+
+  bgCtx    = document.getElementById('bgCanvas').getContext('2d');
+  drawCtx  = document.getElementById('drawCanvas').getContext('2d');
+  guideCtx = document.getElementById('guideCanvas').getContext('2d');
+
+  // 背景（底色 + 伞骨引导线）
+  renderBgCanvas();
+  // 如果已有绘制数据，恢复
+  if (S.drawData) {
+    const img = new Image();
+    img.onload = () => drawCtx.drawImage(img, 0, 0);
+    img.src = S.drawData;
+  }
+
+  // 颜色选择
+  initBBColors();
+
+  // 画布事件
+  const cv = document.getElementById('drawCanvas');
+  cv.onmousedown  = e => { isDrawing3 = true; saveUndoSnap(); startDraw(e); };
+  cv.onmousemove  = e => { if (isDrawing3) continueDraw(e); showGuide(e); };
+  cv.onmouseup    = () => { isDrawing3 = false; lastPt = null; saveDrawData(); update3D(); };
+  cv.onmouseleave = () => { isDrawing3 = false; lastPt = null; guideCtx.clearRect(0,0,drawW,drawH); };
+
+  cv.ontouchstart = e => { e.preventDefault(); isDrawing3 = true; saveUndoSnap(); startDraw(e.touches[0]); };
+  cv.ontouchmove  = e => { e.preventDefault(); if (isDrawing3) continueDraw(e.touches[0]); };
+  cv.ontouchend   = () => { isDrawing3 = false; lastPt = null; saveDrawData(); update3D(); };
+
+  update3D();
+}
+
+function renderBgCanvas() {
+  bgCtx.clearRect(0, 0, drawW, drawH);
+  // 底色填充（圆形）
+  bgCtx.save();
+  bgCtx.beginPath();
+  bgCtx.arc(drawW/2, drawH/2, drawW*0.48, 0, Math.PI*2);
+  bgCtx.fillStyle = S.baseColor;
+  bgCtx.fill();
+  bgCtx.restore();
+
+  // 纸质纹理
+  if (S.texture === 'yunlong') {
+    bgCtx.save();
+    bgCtx.globalAlpha = 0.04;
+    for (let i = 0; i < drawH; i += 3) {
+      bgCtx.strokeStyle = `rgba(100,70,20,${0.3 + Math.random()*0.3})`;
+      bgCtx.lineWidth = 0.5;
+      bgCtx.beginPath();
+      bgCtx.moveTo(0, i + Math.random()*2);
+      bgCtx.lineTo(drawW, i + Math.random()*2);
+      bgCtx.stroke();
+    }
+    bgCtx.restore();
+  }
+
+  // 伞骨参考线
+  bgCtx.save();
+  bgCtx.globalAlpha = 0.12;
+  bgCtx.strokeStyle = 'rgba(120,80,20,0.8)';
+  bgCtx.lineWidth = 0.8;
+  for (let i = 0; i < S.bones; i++) {
+    const angle = (i / S.bones) * Math.PI * 2;
+    bgCtx.beginPath();
+    bgCtx.moveTo(drawW/2, drawH/2);
+    bgCtx.lineTo(drawW/2 + Math.cos(angle)*drawW*0.48, drawH/2 + Math.sin(angle)*drawH*0.48);
+    bgCtx.stroke();
+  }
+  bgCtx.restore();
+
+  // 边圈
+  bgCtx.save();
+  bgCtx.strokeStyle = 'rgba(180,130,40,0.25)';
+  bgCtx.lineWidth = 1;
+  bgCtx.beginPath();
+  bgCtx.arc(drawW/2, drawH/2, drawW*0.48, 0, Math.PI*2);
+  bgCtx.stroke();
+  bgCtx.restore();
+}
+
+function getCanvasPos(e) {
+  const cv = document.getElementById('drawCanvas');
+  const rect = cv.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * (drawW / rect.width),
+    y: (e.clientY - rect.top)  * (drawH / rect.height),
+  };
+}
+
+function inCircle(x, y) {
+  const dx = x - drawW/2, dy = y - drawH/2;
+  return Math.sqrt(dx*dx + dy*dy) <= drawW * 0.48;
+}
+
+function startDraw(e) {
+  const p = getCanvasPos(e);
+  if (!inCircle(p.x, p.y)) return;
+  lastPt = p;
+  applyStroke(p.x, p.y, p.x, p.y);
+}
+
+function continueDraw(e) {
+  const p = getCanvasPos(e);
+  if (!lastPt) { lastPt = p; return; }
+  applyStroke(lastPt.x, lastPt.y, p.x, p.y);
+  lastPt = p;
+}
+
+function applyStroke(x1, y1, x2, y2) {
+  if (S.tool === 'eraser') {
+    drawCtx.save();
+    drawCtx.globalCompositeOperation = 'destination-out';
+    drawCtx.strokeStyle = 'rgba(0,0,0,1)';
+    drawCtx.lineWidth = S.brushSize * 2;
+    drawCtx.lineCap = 'round';
+    drawCtx.beginPath();
+    drawCtx.moveTo(x1, y1);
+    drawCtx.lineTo(x2, y2);
+    drawCtx.stroke();
+    drawCtx.restore();
+    return;
+  }
+
+  drawCtx.save();
+  const r = hexToRgb3(S.drawColor);
+  let alpha = S.brushAlpha;
+  let size = S.brushSize;
+
+  if (S.tool === 'wash') { alpha *= 0.3; size *= 2.5; }
+  if (S.tool === 'ink')  { alpha = Math.min(1, alpha * 1.2); size *= 0.7; }
+
+  drawCtx.globalAlpha = alpha;
+  drawCtx.strokeStyle = `rgb(${r.r},${r.g},${r.b})`;
+  drawCtx.lineWidth = size;
+  drawCtx.lineCap = 'round';
+  drawCtx.lineJoin = 'round';
+
+  if (S.tool === 'wash') {
+    // 晕染：多次叠加带偏移
+    for (let i = 0; i < 3; i++) {
+      const ox = (Math.random()-0.5)*size, oy = (Math.random()-0.5)*size;
+      drawCtx.globalAlpha = alpha * 0.4;
+      drawCtx.beginPath();
+      drawCtx.moveTo(x1+ox, y1+oy);
+      drawCtx.lineTo(x2+ox, y2+oy);
+      drawCtx.stroke();
+    }
+  }
+
+  drawCtx.globalAlpha = alpha;
+  drawCtx.beginPath();
+  drawCtx.moveTo(x1, y1);
+  drawCtx.lineTo(x2, y2);
+  drawCtx.stroke();
+  drawCtx.restore();
+}
+
+function showGuide(e) {
+  const p = getCanvasPos(e);
+  guideCtx.clearRect(0, 0, drawW, drawH);
+  guideCtx.save();
+  guideCtx.strokeStyle = 'rgba(255,255,255,0.25)';
+  guideCtx.lineWidth = 1;
+  guideCtx.beginPath();
+  guideCtx.arc(p.x, p.y, S.brushSize/2, 0, Math.PI*2);
+  guideCtx.stroke();
+  guideCtx.restore();
+}
+
+function saveDrawData() {
+  S.drawData = document.getElementById('drawCanvas').toDataURL();
+}
+
+function saveUndoSnap() {
+  if (undoStack.length > 20) undoStack.shift();
+  undoStack.push(drawCtx.getImageData(0, 0, drawW, drawH));
+}
+
+function undoDraw() {
+  if (undoStack.length === 0) return;
+  drawCtx.putImageData(undoStack.pop(), 0, 0);
+  saveDrawData();
+  update3D();
+}
+
+function clearDraw() {
+  if (!drawCtx) return;
+  drawCtx.clearRect(0, 0, drawW, drawH);
+  undoStack = [];
+  saveDrawData();
+  update3D();
+}
+
+function setTool(t, el) {
+  S.tool = t;
+  document.querySelectorAll('.tool-btn[id^="tb-"]').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function hexToRgb3(hex) {
+  const h = hex.replace('#','');
+  return { r:parseInt(h.slice(0,2),16), g:parseInt(h.slice(2,4),16), b:parseInt(h.slice(4,6),16) };
+}
+
+function initBBColors() {
+  const el = document.getElementById('bbColors');
+  el.innerHTML = '';
+  DRAW_COLORS.slice(0,8).forEach((c,i) => {
+    const d = document.createElement('div');
+    d.className = 'bb-color' + (c === S.drawColor ? ' active' : '');
+    d.style.background = c;
+    d.onclick = () => {
+      S.drawColor = c;
+      document.querySelectorAll('.bb-color').forEach(x => x.classList.remove('active'));
+      d.classList.add('active');
+      updateCurrentColorPreview();
+    };
+    el.appendChild(d);
+  });
+
+  const ec = document.getElementById('extraColors');
+  ec.innerHTML = '';
+  DRAW_COLORS.slice(8).forEach(c => {
+    const d = document.createElement('div');
+    d.style.cssText = `width:24px;height:24px;border-radius:50%;background:${c};cursor:pointer;border:1.5px solid transparent;transition:all 0.2s;flex-shrink:0`;
+    d.onclick = () => {
+      S.drawColor = c;
+      updateCurrentColorPreview();
+      document.querySelectorAll('.bb-color').forEach(x => x.classList.remove('active'));
+    };
+    ec.appendChild(d);
+  });
+
+  updateCurrentColorPreview();
+}
+
+function updateCurrentColorPreview() {
+  const el = document.getElementById('currentColorPreview');
+  if (el) el.style.background = S.drawColor;
+}
+
+function updateBrush() {
+  S.brushSize  = parseInt(document.getElementById('brushSz').value);
+  S.brushAlpha = parseInt(document.getElementById('brushAlpha').value) / 100;
+  document.getElementById('brushSzVal').textContent   = S.brushSize;
+  document.getElementById('brushAlphaVal').textContent = Math.round(S.brushAlpha * 100) + '%';
+}
+
+// 预设图案一键铺满
+function stampPattern(type) {
+  if (!drawCtx) return;
+  saveUndoSnap();
+  const cx = drawW/2, cy = drawH/2, r = drawW*0.46;
+
+  drawCtx.save();
+  // 圆形裁剪
+  drawCtx.beginPath();
+  drawCtx.arc(cx, cy, r, 0, Math.PI*2);
+  drawCtx.clip();
+
+  const patterns = {
+    plum:    drawPlumPattern,
+    bamboo:  drawBambooPattern,
+    lotus:   drawLotusPattern,
+    wave:    drawWavePattern,
+    cloud:   drawCloudPattern,
+    dragon:  drawDragonPattern,
+  };
+
+  (patterns[type] || drawPlumPattern)(drawCtx, cx, cy, r);
+  drawCtx.restore();
+  saveDrawData();
+  update3D();
+}
+
+function drawPlumPattern(ctx, cx, cy, r) {
+  const petals = 5;
+  for (let i = 0; i < 12; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const dist  = Math.random() * r * 0.8;
+    const px = cx + Math.cos(angle) * dist;
+    const py = cy + Math.sin(angle) * dist;
+    const pr = 8 + Math.random() * 14;
+    const colors = ['#C84060','#E86080','#8B1A30','#D4607A'];
+    ctx.fillStyle = colors[Math.floor(Math.random()*colors.length)];
+    for (let p = 0; p < petals; p++) {
+      const pa = (p/petals)*Math.PI*2;
+      ctx.globalAlpha = 0.7;
+      ctx.beginPath();
+      ctx.ellipse(px + Math.cos(pa)*pr*0.6, py + Math.sin(pa)*pr*0.6, pr*0.5, pr*0.3, pa, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#F0E020';
+    ctx.globalAlpha = 0.9;
+    ctx.beginPath();
+    ctx.arc(px, py, 3, 0, Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function drawBambooPattern(ctx, cx, cy, r) {
+  ctx.strokeStyle = '#2A6A1A';
+  ctx.lineWidth = 3; ctx.globalAlpha = 0.75;
+  for (let i = 0; i < 6; i++) {
+    const x = cx - r*0.7 + i*r*0.28;
+    const segH = 28 + Math.random()*12;
+    for (let y = cy - r*0.8; y < cy + r; y += segH) {
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + segH*0.9); ctx.stroke();
+      ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(x-3, y+segH*0.9); ctx.lineTo(x+3, y+segH*0.9); ctx.stroke();
+      ctx.lineWidth = 3;
+    }
+  }
+  ctx.strokeStyle = '#3A8A2A'; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.6;
+  for (let i = 0; i < 20; i++) {
+    const lx = cx - r*0.8 + Math.random()*r*1.6;
+    const ly = cy - r*0.8 + Math.random()*r*1.6;
+    const la = Math.random()*0.6 - 0.3;
+    ctx.save(); ctx.translate(lx, ly); ctx.rotate(la);
+    ctx.beginPath(); ctx.ellipse(0, 0, 18, 6, 0, 0, Math.PI*2); ctx.stroke();
+    ctx.restore();
+  }
+}
+
+function drawLotusPattern(ctx, cx, cy, r) {
+  const lColors = ['#E87090','#F0A0B0','#D45070','#F8D0D8'];
+  for (let l = 0; l < 5; l++) {
+    const langle = Math.random()*Math.PI*2;
+    const ldist  = Math.random()*r*0.6;
+    const lx = cx + Math.cos(langle)*ldist;
+    const ly = cy + Math.sin(langle)*ldist;
+    ctx.fillStyle = lColors[Math.floor(Math.random()*lColors.length)];
+    ctx.globalAlpha = 0.75;
+    for (let p = 0; p < 6; p++) {
+      const pa = (p/6)*Math.PI*2;
+      ctx.beginPath();
+      ctx.ellipse(lx + Math.cos(pa)*16, ly + Math.sin(pa)*12, 10, 16, pa, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#F0E060'; ctx.globalAlpha = 0.9;
+    ctx.beginPath(); ctx.arc(lx, ly, 6, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.strokeStyle = '#2A7A50'; ctx.lineWidth = 1.5; ctx.globalAlpha = 0.5;
+  for (let i = 0; i < 8; i++) {
+    const sx = cx - r*0.8 + Math.random()*r*1.6;
+    const sy = cy - r*0.8 + Math.random()*r*1.6;
+    ctx.beginPath(); ctx.moveTo(sx, sy);
+    ctx.quadraticCurveTo(sx + (Math.random()-0.5)*40, sy - 30, sx + (Math.random()-0.5)*20, sy - 50);
+    ctx.stroke();
+  }
+}
+
+function drawWavePattern(ctx, cx, cy, r) {
+  ctx.strokeStyle = '#1A5A8A'; ctx.lineWidth = 2; ctx.globalAlpha = 0.55;
+  for (let y = cy - r; y < cy + r; y += 14) {
+    ctx.beginPath();
+    for (let x = cx - r; x <= cx + r; x += 4) {
+      const yy = y + Math.sin((x - cx) * 0.08) * 6;
+      x === cx - r ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy);
+    }
+    ctx.stroke();
+  }
+  ctx.strokeStyle = '#4A8AAA'; ctx.lineWidth = 1; ctx.globalAlpha = 0.3;
+  for (let y = cy - r + 7; y < cy + r; y += 14) {
+    ctx.beginPath();
+    for (let x = cx - r; x <= cx + r; x += 4) {
+      const yy = y + Math.sin((x - cx) * 0.08 + Math.PI) * 4;
+      x === cx - r ? ctx.moveTo(x, yy) : ctx.lineTo(x, yy);
+    }
+    ctx.stroke();
+  }
+}
+
+function drawCloudPattern(ctx, cx, cy, r) {
+  ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha = 0.2;
+  for (let i = 0; i < 14; i++) {
+    const a = Math.random()*Math.PI*2;
+    const d = Math.random()*r*0.7;
+    const px = cx + Math.cos(a)*d, py = cy + Math.sin(a)*d;
+    const cr = 12 + Math.random()*20;
+    for (let j = 0; j < 4; j++) {
+      ctx.beginPath();
+      ctx.arc(px + Math.cos(j*Math.PI/2)*cr*0.5, py + Math.sin(j*Math.PI/2)*cr*0.3, cr*0.5, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+  ctx.fillStyle = '#D0A840'; ctx.globalAlpha = 0.45;
+  for (let i = 0; i < 8; i++) {
+    const a = (i/8)*Math.PI*2;
+    const d = r*0.55;
+    const px = cx + Math.cos(a)*d, py = cy + Math.sin(a)*d;
+    ctx.beginPath();
+    ctx.arc(px, py, 6, 0, Math.PI*2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(px + Math.cos(a+0.3)*12, py + Math.sin(a+0.3)*12, 4, 0, Math.PI*2);
+    ctx.fill();
+  }
+}
+
+function drawDragonPattern(ctx, cx, cy, r) {
+  ctx.strokeStyle = '#C84010'; ctx.lineWidth = 4; ctx.globalAlpha = 0.65; ctx.lineCap = 'round';
+  const pts = [];
+  for (let i = 0; i <= 60; i++) {
+    const t = i/60;
+    const angle = t * Math.PI * 4;
+    const dist  = r * 0.4 * (1 - t*0.3);
+    pts.push({ x: cx + Math.cos(angle)*dist + Math.sin(angle*2)*dist*0.3,
+               y: cy + Math.sin(angle)*dist - Math.cos(angle*2)*dist*0.2 });
+  }
+  ctx.beginPath();
+  pts.forEach((p,i) => i===0 ? ctx.moveTo(p.x,p.y) : ctx.lineTo(p.x,p.y));
+  ctx.stroke();
+  ctx.fillStyle = '#E89020'; ctx.globalAlpha = 0.8;
+  pts.filter((_,i) => i%8===0).forEach(p => {
+    ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI*2); ctx.fill();
+  });
+}
+
+function update3D() {
+  const cv = document.getElementById('preview3D');
+  const ctx3 = cv.getContext('2d');
+  ctx3.clearRect(0, 0, cv.width, cv.height);
+  const drawCV = document.getElementById('drawCanvas');
+  let imgData = null;
+  if (drawCV) imgData = drawCtx.getImageData(0, 0, drawW, drawH);
+  drawUmbrellaWith3D(ctx3, cv.width, cv.height, S.baseColor, imgData);
+}
+
+function drawUmbrellaWith3D(ctx, w, h, baseColor, imgData) {
+  const cx = w/2, cy = h*0.44, r = w*0.43;
+  ctx.save();
+  // 伞面椭圆（俯视略倾斜效果）
+  const ry = r * 0.55;
+  ctx.beginPath();
+  ctx.ellipse(cx, cy, r, ry, 0, 0, Math.PI*2);
+  ctx.clip();
+  ctx.fillStyle = baseColor;
+  ctx.fill();
+
+  if (imgData) {
+    const tmp = document.createElement('canvas');
+    tmp.width = drawW; tmp.height = drawH;
+    tmp.getContext('2d').putImageData(imgData, 0, 0);
+    ctx.save();
+    ctx.scale(1, ry/r);
+    ctx.drawImage(tmp, cx - r, (cy - r) * (r/ry), r*2, r*2);
+    ctx.restore();
+  }
+
+  // 高光
+  const grd = ctx.createRadialGradient(cx-r*0.2, cy-ry*0.3, 0, cx, cy, r);
+  grd.addColorStop(0, 'rgba(255,255,255,0.18)');
+  grd.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = grd; ctx.fill();
+  ctx.restore();
+
+  // 伞骨
+  ctx.save(); ctx.globalAlpha = 0.25;
+  ctx.strokeStyle = 'rgba(120,80,20,0.6)'; ctx.lineWidth = 0.8;
+  for (let i = 0; i < S.bones; i++) {
+    const a = (i/S.bones)*Math.PI*2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(a)*r, cy + Math.sin(a)*r*0.55);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // 边线
+  ctx.save();
+  ctx.strokeStyle = 'rgba(180,130,40,0.35)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.ellipse(cx, cy, r, r*0.55, 0, 0, Math.PI*2); ctx.stroke();
+  ctx.restore();
+
+  // 伞柄
+  ctx.save();
+  const grdH = ctx.createLinearGradient(cx-3,cy+r*0.55,cx+3,cy+r*0.55+50);
+  grdH.addColorStop(0,'#6B4A10'); grdH.addColorStop(0.5,'#A87828'); grdH.addColorStop(1,'#6B4A10');
+  ctx.fillStyle = grdH;
+  ctx.beginPath(); ctx.roundRect(cx-3, cy+r*0.5, 6, 52, 2); ctx.fill();
+  ctx.restore();
+
+  // 顶珠
+  ctx.save();
+  ctx.fillStyle = '#C8820A';
+  ctx.beginPath(); ctx.arc(cx, cy-r*0.55, 4, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+
+/* ═══════════════════════════════════════
+   装饰
+═══════════════════════════════════════ */
+const STICKERS4 = ['🌸','🌺','🌼','🍂','🦋','🐉','🪷','🎋',
+                   '🌿','☁️','⭐','🌙','✨','🏮','🎍','💮'];
+const FONTS4 = ['仿宋','楷体','宋体','隶书'];
+
+function initS4() {
+  const sg = document.getElementById('stickerGrid4');
+  sg.innerHTML = '';
+  STICKERS4.forEach(s => {
+    const d = document.createElement('div');
+    d.className = 'stk'; d.textContent = s;
+    d.onclick = () => addDecorSticker(s);
+    sg.appendChild(d);
+  });
+
+  const tf = document.getElementById('tfFonts');
+  tf.innerHTML = '';
+  FONTS4.forEach((f,i) => {
+    const d = document.createElement('div');
+    d.className = 'tf-opt' + (i===0?' sel':'');
+    d.textContent = f; d.dataset.font = f;
+    d.onclick = () => { S.selectedFont=f; document.querySelectorAll('.tf-opt').forEach(x=>x.classList.remove('sel')); d.classList.add('sel'); };
+    tf.appendChild(d);
+  });
+}
+
+function renderS4() {
+  initS4();
+  const cv = document.getElementById('s4Canvas');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+
+  const imgData = drawCtx ? drawCtx.getImageData(0, 0, drawW, drawH) : null;
+  drawUmbrellaShape(ctx, cv.width/2, cv.height*0.44, cv.width*0.44,
+    S.baseColor, imgData, S.bones, S.umbType, S.oilApplied);
+}
+
+function addDecorSticker(emoji) {
+  const layer = document.getElementById('decorLayer4');
+  layer.style.pointerEvents = 'all';
+  const el = document.createElement('div');
+  el.className = 'drag-item drag-sticker';
+  el.textContent = emoji;
+  el.style.left = (80 + Math.random()*200) + 'px';
+  el.style.top  = (60 + Math.random()*200) + 'px';
+  makeDrag4(el);
+  layer.appendChild(el);
+}
+
+function addDecorText() {
+  const txt = document.getElementById('tf4').value.trim();
+  if (!txt) return;
+  const layer = document.getElementById('decorLayer4');
+  layer.style.pointerEvents = 'all';
+  const el = document.createElement('div');
+  el.className = 'drag-item drag-text';
+  el.textContent = txt;
+  el.style.left = (140 + Math.random()*80) + 'px';
+  el.style.top  = (50  + Math.random()*100) + 'px';
+  el.style.fontFamily = `'${S.selectedFont || '仿宋'}', 'Noto Serif SC', serif`;
+  makeDrag4(el);
+  layer.appendChild(el);
+  document.getElementById('tf4').value = '';
+}
+
+function makeDrag4(el) {
+  let ox, oy, sx, sy;
+  el.addEventListener('mousedown', e => {
+    e.preventDefault();
+    sx = e.clientX; sy = e.clientY;
+    ox = parseInt(el.style.left||0); oy = parseInt(el.style.top||0);
+    const mv = e2 => { el.style.left=(ox+e2.clientX-sx)+'px'; el.style.top=(oy+e2.clientY-sy)+'px'; };
+    const up = () => { document.removeEventListener('mousemove',mv); document.removeEventListener('mouseup',up); };
+    document.addEventListener('mousemove',mv);
+    document.addEventListener('mouseup',up);
+  });
+}
+
+function applyOil() {
+  S.oilApplied = true;
+  const ov = document.getElementById('oilOverlay');
+  ov.classList.add('show');
+  setTimeout(() => {
+    ov.classList.remove('show');
+    renderS4();
+    document.getElementById('oilSheen').classList.add('show');
+  }, 2000);
+}
+
+/* ═══════════════════════════════════════
+   最终
+═══════════════════════════════════════ */
+function renderFinal5() {
+  const cv = document.getElementById('finalUmbrella');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+
+  const imgData = drawCtx ? drawCtx.getImageData(0, 0, drawW, drawH) : null;
+  drawUmbrellaShape(ctx, cv.width/2, cv.height*0.44, cv.width*0.44,
+    S.baseColor, imgData, S.bones, S.umbType, S.oilApplied);
+
+  const typeNames = { classic:'经典圆伞', pagoda:'宫廷高顶', flat:'扁圆浅碟' };
+  document.getElementById('fi-type').textContent = typeNames[S.umbType]||'经典圆伞';
+  document.getElementById('fi-bone').textContent = S.bones;
+}
+
+function dlFinal(type) {
+  const src = document.getElementById('finalUmbrella');
+  const link = document.createElement('a');
+
+  if (type === 'hd') {
+    const hcv = document.createElement('canvas');
+    hcv.width = src.width*2; hcv.height = src.height*2;
+    const hctx = hcv.getContext('2d');
+    hctx.scale(2,2); hctx.drawImage(src,0,0);
+    link.href = hcv.toDataURL('image/png');
+    link.download = '我的油纸伞_高清.png';
+  } else if (type === 'flat') {
+    const fcv = document.createElement('canvas');
+    fcv.width = drawW||460; fcv.height = drawH||460;
+    const fctx = fcv.getContext('2d');
+    fctx.fillStyle = S.baseColor;
+    fctx.beginPath();
+    fctx.arc(fcv.width/2, fcv.height/2, fcv.width*0.48, 0, Math.PI*2);
+    fctx.fill();
+    if (drawCtx) fctx.drawImage(document.getElementById('drawCanvas'),0,0);
+    link.href = fcv.toDataURL('image/png');
+    link.download = '我的油纸伞_展开图.png';
+  } else {
+    const scv = document.createElement('canvas');
+    scv.width = src.width+40; scv.height = src.height+90;
+    const sctx = scv.getContext('2d');
+    sctx.fillStyle = '#F9F5EF'; sctx.fillRect(0,0,scv.width,scv.height);
+    sctx.drawImage(src,20,10);
+    sctx.fillStyle = '#C8820A'; sctx.font = '13px "Noto Serif SC"';
+    sctx.textAlign = 'center';
+    sctx.fillText('☂️ 这是我亲手绘制的油纸伞 · 寻迹非遗工坊', scv.width/2, src.height+54);
+    link.href = scv.toDataURL('image/png');
+    link.download = '我的油纸伞_分享.png';
+  }
+  link.click();
+}
+
+function restart() {
+  S.umbType='classic'; S.bones=12;
+  S.baseColor='#F5EDD8'; S.texture='yunlong';
+  S.oilApplied=false; S.drawData=null;
+  S.drawColor='#8B1A10'; S.brushSize=8; S.brushAlpha=0.85;
+  undoStack=[];
+  if(drawCtx) drawCtx.clearRect(0,0,drawW||0,drawH||0);
+  document.getElementById('decorLayer4').innerHTML='';
+  document.getElementById('oilSheen').classList.remove('show');
+  go(1);
+}
+
+/* ═══════════════════════════════════════
+   初始化
+═══════════════════════════════════════ */
+drawPreview1();
+initStep2();
+
+// 窗口resize时重绘
+window.addEventListener('resize', () => {
+  if (currentStep === 1) drawPreview1();
+  if (currentStep === 2) drawPreview2();
+});
+</script>
+</body>
+</html>

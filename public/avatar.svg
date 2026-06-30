@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <rect width="160" height="160" rx="36" fill="#2C5F6F"/>
+  <circle cx="80" cy="58" r="28" fill="#D4A574"/>
+  <path d="M35 135c7-30 28-45 45-45s38 15 45 45" fill="#FAFAF9"/>
+  <text x="80" y="151" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="18" fill="#D4A574">寻</text>
+</svg>

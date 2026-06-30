@@ -1,0 +1,282 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ink: #18120E;
+    --paper: #F9F5EF;
+    --paper-soft: #FFFAF1;
+    --amber: #C07B1A;
+    --amber-dark: #8C5510;
+    --amber-glow: rgba(192,123,26,0.15);
+    --teal: #1A6B5A;
+    --vermilion: #9F3E2F;
+    --muted: #7A6E64;
+    --border: rgba(24,18,14,0.1);
+    --border-light: rgba(24,18,14,0.06);
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans), "Noto Sans SC", system-ui, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Focus visible ring */
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* ── Layout Shell ── */
+  .app-shell {
+    min-height: 100vh;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+
+  .app-main {
+    @apply mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-12;
+  }
+
+  .app-page-head {
+    @apply mb-8 flex flex-wrap items-end justify-between gap-4 pb-5;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── Typography ── */
+  .app-kicker {
+    @apply mb-2 text-xs;
+    letter-spacing: 0.24em;
+    color: var(--amber);
+  }
+
+  .app-title {
+    @apply font-serif text-3xl font-semibold leading-tight;
+    color: var(--ink);
+  }
+
+  .app-subtitle {
+    @apply max-w-xl text-sm leading-7;
+    color: var(--muted);
+  }
+
+  /* ── Cards ── */
+  .app-card {
+    @apply rounded-lg bg-white p-6;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(24,18,14,0.04);
+  }
+
+  .app-card-title {
+    @apply mb-5 font-serif text-2xl font-semibold;
+    color: var(--ink);
+  }
+
+  .app-stat {
+    @apply rounded-lg bg-white p-5 text-center;
+    border: 1px solid var(--border-light);
+    box-shadow: 0 8px 24px rgba(24,18,14,0.04);
+  }
+
+  /* ── Buttons ── */
+  .app-primary {
+    @apply inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-medium transition;
+    background-color: var(--ink);
+    color: var(--paper);
+  }
+  .app-primary:hover {
+    background-color: var(--amber);
+  }
+
+  .app-secondary {
+    @apply inline-flex h-11 items-center justify-center rounded-full bg-white px-5 text-sm font-medium transition;
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+  .app-secondary:hover {
+    border-color: var(--ink);
+  }
+
+  .btn-primary {
+    @apply rounded-lg px-6 py-3 font-medium text-white transition-all hover:shadow-lg;
+    background: linear-gradient(to right, var(--teal), #4A7C8C);
+  }
+
+  .btn-secondary {
+    @apply rounded-lg bg-white px-6 py-3 font-medium transition-all hover:text-white;
+    border: 2px solid var(--teal);
+    color: var(--teal);
+  }
+  .btn-secondary:hover {
+    background-color: var(--teal);
+  }
+
+  /* ── Inputs ── */
+  .app-input {
+    @apply rounded-lg bg-white px-4 py-3 text-sm outline-none transition;
+    border: 1px solid var(--border);
+    color: var(--ink);
+  }
+  .app-input:focus {
+    border-color: var(--ink);
+  }
+
+  /* ── Skeleton Loading ── */
+  .skeleton {
+    @apply rounded-lg;
+    background: linear-gradient(90deg, rgba(24,18,14,0.06) 25%, rgba(24,18,14,0.1) 50%, rgba(24,18,14,0.06) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+  }
+
+  /* ── Toast ── */
+  .toast-container {
+    @apply fixed right-4 top-20 z-[9999] flex flex-col gap-2;
+  }
+
+  .toast {
+    @apply flex items-center gap-3 rounded-lg px-4 py-3 text-sm backdrop-blur-sm;
+    box-shadow: 0 16px 48px rgba(24,18,14,0.12);
+  }
+
+  .toast-info {
+    @apply border border-blue-200 bg-blue-50/95 text-blue-800;
+  }
+
+  .toast-success {
+    @apply border border-green-200 bg-green-50/95 text-green-800;
+  }
+
+  .toast-warning {
+    @apply border border-amber-200 bg-amber-50/95 text-amber-800;
+  }
+
+  .toast-error {
+    @apply border border-red-200 bg-red-50/95 text-red-800;
+  }
+
+  /* ── Rich Text（WYSIWYG 编辑器 + 详情页 HTML 渲染共用排版） ── */
+  /* 编辑器与详情页共用同一套排版，确保“所见即所得” */
+  .xunji-rich-text {
+    color: #3D352E;
+    line-height: 1.8;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .xunji-rich-text > :first-child { margin-top: 0; }
+  .xunji-rich-text > :last-child { margin-bottom: 0; }
+  .xunji-rich-text h1 { margin: 1.5rem 0 1rem; font-family: "Noto Serif SC", serif; font-size: 1.5rem; font-weight: 700; color: #18120E; line-height: 1.4; }
+  .xunji-rich-text h2 { margin: 1.25rem 0 0.75rem; font-family: "Noto Serif SC", serif; font-size: 1.25rem; font-weight: 700; color: #18120E; line-height: 1.4; }
+  .xunji-rich-text h3 { margin: 1rem 0 0.75rem; font-family: "Noto Serif SC", serif; font-size: 1.125rem; font-weight: 700; color: #18120E; line-height: 1.4; }
+  .xunji-rich-text h4, .xunji-rich-text h5, .xunji-rich-text h6 { margin: 1rem 0 0.5rem; font-family: "Noto Serif SC", serif; font-size: 1rem; font-weight: 700; color: #18120E; line-height: 1.4; }
+  .xunji-rich-text p { margin: 0 0 1rem; }
+  .xunji-rich-text ul { margin: 0 0 1rem 1.5rem; list-style: disc; }
+  .xunji-rich-text ol { margin: 0 0 1rem 1.5rem; list-style: decimal; }
+  .xunji-rich-text li { margin: 0.25rem 0; }
+  .xunji-rich-text li > ul, .xunji-rich-text li > ol { margin: 0.25rem 0; }
+  .xunji-rich-text strong, .xunji-rich-text b { font-weight: 700; color: #18120E; }
+  .xunji-rich-text em, .xunji-rich-text i { font-style: italic; }
+  .xunji-rich-text u { text-decoration: underline; }
+  .xunji-rich-text s, .xunji-rich-text strike, .xunji-rich-text del { text-decoration: line-through; }
+  .xunji-rich-text a { color: #C07B1A; text-decoration: underline; text-underline-offset: 2px; }
+  .xunji-rich-text a:hover { color: #8C5510; }
+  .xunji-rich-text img { display: block; max-width: 100%; height: auto; margin: 1rem 0; border-radius: 0.5rem; border: 1px solid rgba(24,18,14,0.12); }
+  .xunji-rich-text blockquote { margin: 0 0 1rem; padding: 0.25rem 0 0.25rem 1rem; border-left: 4px solid #C07B1A; background: rgba(192,123,26,0.05); color: #7A6E64; }
+  .xunji-rich-text blockquote > :last-child { margin-bottom: 0; }
+  .xunji-rich-text code { background: rgba(24,18,14,0.06); padding: 0.125rem 0.375rem; border-radius: 0.25rem; font-size: 0.875em; color: #9F3E2F; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .xunji-rich-text pre { margin: 0 0 1rem; padding: 1rem; background: #18120E; color: #fff; border-radius: 0.5rem; overflow-x: auto; }
+  .xunji-rich-text pre code { background: transparent; color: inherit; padding: 0; font-size: 0.875rem; border-radius: 0; }
+  .xunji-rich-text hr { margin: 1.5rem 0; border: 0; border-top: 1px solid rgba(24,18,14,0.1); }
+  .xunji-rich-text table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; }
+  .xunji-rich-text th, .xunji-rich-text td { border: 1px solid rgba(24,18,14,0.1); padding: 0.5rem 0.75rem; }
+  .xunji-rich-text th { background: rgba(24,18,14,0.03); font-weight: 700; color: #18120E; text-align: left; }
+  .xunji-rich-text figure { margin: 1rem 0; }
+  .xunji-rich-text figcaption { margin-top: 0.5rem; text-align: center; font-size: 0.8rem; color: #7A6E64; }
+
+  /* contentEditable 编辑器专属：占位符、最小高度、聚焦态 */
+  .xunji-editor { outline: none; min-height: 360px; }
+  .xunji-editor:focus { outline: none; }
+  .xunji-editor[data-empty="true"]::before {
+    content: attr(data-placeholder);
+    color: rgba(122, 110, 100, 0.4);
+    pointer-events: none;
+    display: block;
+  }
+  .xunji-editor img { cursor: pointer; transition: opacity 0.2s, box-shadow 0.2s; }
+  .xunji-editor img:hover { opacity: 0.7; box-shadow: 0 0 0 3px rgba(159,62,47,0.4); }
+  .xunji-editor img.xunji-img-selected { box-shadow: 0 0 0 3px #9F3E2F; opacity: 0.6; }
+
+  /* ── Responsive Adjustments (mobile) ── */
+  @media (max-width: 640px) {
+    .app-card { @apply p-4; }
+    .app-stat { @apply p-3; }
+    .app-title { @apply text-2xl; }
+    .app-card-title { @apply text-lg; }
+    .app-main { @apply px-4 py-6; }
+    .toast-container { @apply right-3 left-3 top-16; }
+    .toast-container > * { @apply w-full; }
+  }
+}
+
+@layer utilities {
+  /* Gentle floating motion */
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Fade upward into view */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Slide in from the right */
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* Shimmer for skeleton */
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Animated gradient background */
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Scale into view */
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Touch device optimization: disable hover-only effects that cause flicker on tap */
+  @media (hover: none) {
+    .hover\:shadow-md:hover { box-shadow: none; }
+    .hover\:-translate-y-0\.5:hover { transform: none; }
+  }
+}

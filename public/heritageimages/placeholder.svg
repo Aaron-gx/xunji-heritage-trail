@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#F9F5EF"/>
+  <rect x="300" y="160" width="200" height="130" rx="12" fill="none" stroke="#C07B1A" stroke-width="2" opacity="0.4"/>
+  <circle cx="350" cy="200" r="12" fill="none" stroke="#C07B1A" stroke-width="2" opacity="0.4"/>
+  <path d="M310 270 L370 220 L420 250 L470 200 L500 230 L500 290 L310 290 Z" fill="#C07B1A" opacity="0.12"/>
+  <text x="400" y="320" text-anchor="middle" font-family="Noto Sans SC, sans-serif" font-size="14" fill="#7A6E64" opacity="0.6">暂无图片</text>
+</svg>

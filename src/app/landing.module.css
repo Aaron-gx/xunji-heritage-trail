@@ -1,0 +1,1048 @@
+/* Landing Page Styles - Scoped to prevent global pollution */
+
+.landingRoot {
+  /* CSS Variables - scoped to landing page only */
+  --ink: #18120E;
+  --paper: #F9F5EF;
+  --amber: #C07B1A;
+  --amber-dark: #8C5510;
+  --amber-glow: rgba(192,123,26,0.15);
+  --teal: #1A6B5A;
+  --muted: #7A6E64;
+  --border: rgba(24,18,14,0.1);
+}
+
+/* Reset only within landing page */
+.landingRoot *,
+.landingRoot *::before,
+.landingRoot *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.landingRoot {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── GRAIN OVERLAY ── */
+.landingRoot::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* ── NAV ── */
+.landingRoot nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 48px;
+  transition: background 0.4s, backdrop-filter 0.4s;
+}
+
+.landingRoot nav.scrolled {
+  background: rgba(249,245,239,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border);
+}
+
+.landingRoot .navBrand {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+}
+
+.landingRoot .navBrand em {
+  font-style: normal;
+  color: var(--amber);
+}
+
+.landingRoot .navLinks {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.landingRoot .navLinks a {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.landingRoot .navLinks a:hover {
+  color: var(--ink);
+}
+
+.landingRoot .navCta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--amber-dark);
+  background: var(--amber-glow);
+  border: 1px solid rgba(192,123,26,0.2);
+  padding: 10px 24px;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.landingRoot .navCta:hover {
+  background: rgba(192,123,26,0.25);
+}
+
+/* ── HERO ── */
+.landingRoot .hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 48px 80px;
+  overflow: hidden;
+}
+
+.landingRoot .heroGridLines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(24,18,14,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(24,18,14,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.landingRoot .heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+
+.landingRoot .heroEyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 24px;
+}
+
+.landingRoot .heroTitle {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(82px, 12vw, 150px);
+  font-weight: 900;
+  line-height: 0.86;
+  color: transparent;
+  background: linear-gradient(135deg, #7A3E08 0%, #18120E 42%, #C07B1A 72%, #120B07 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  letter-spacing: -4px;
+  margin-bottom: 16px;
+}
+
+.landingRoot .heroTitle::after {
+  content: "";
+  display: block;
+  width: min(220px, 38vw);
+  height: 8px;
+  margin: 18px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(192,123,26,0.72), transparent);
+  opacity: 0.85;
+}
+
+.landingRoot .heroTitleEn {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.landingRoot .heroDesc {
+  max-width: 600px;
+  margin: 0 auto 48px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(24,18,14,0.62);
+}
+
+.landingRoot .heroCtas {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.landingRoot .btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--ink);
+  border: none;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.landingRoot .btnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(24,18,14,0.2);
+}
+
+.landingRoot .btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.landingRoot .btnSecondary:hover {
+  background: rgba(24,18,14,0.04);
+}
+
+.landingRoot .heroScroll {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.landingRoot .scrollLine {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ── STATS ── */
+.landingRoot .statsSection {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+  padding: 48px 0;
+}
+
+.landingRoot .statItem {
+  text-align: center;
+  padding: 0 32px;
+  border-right: 0.5px solid var(--border);
+}
+
+.landingRoot .statItem:last-child {
+  border-right: none;
+}
+
+.landingRoot .statNum {
+  font-family: 'DM Serif Display', serif;
+  font-size: 48px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.landingRoot .statNum em {
+  font-style: normal;
+  color: var(--amber);
+}
+
+.landingRoot .statLabel {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── SECTIONS COMMON ── */
+.landingRoot .sectionEyebrow {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 16px;
+}
+
+.landingRoot .sectionTitle {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+
+.landingRoot .sectionDesc {
+  font-size: 16px;
+  line-height: 1.8;
+  color: rgba(24,18,14,0.62);
+  max-width: 600px;
+}
+
+/* ── PROBLEM SECTION ── */
+.landingRoot .problemSection {
+  padding: 120px 48px;
+}
+
+.landingRoot .painGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.landingRoot .painCard {
+  padding: 32px;
+  background: rgba(24,18,14,0.02);
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  transition: all 0.3s;
+}
+
+.landingRoot .painCard:hover {
+  background: rgba(24,18,14,0.04);
+  transform: translateY(-4px);
+}
+
+.landingRoot .painIcon {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.landingRoot .painTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.landingRoot .painDesc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── SOLUTION SECTION ── */
+.landingRoot .solutionSection {
+  padding: 120px 48px;
+  background: rgba(24,18,14,0.02);
+}
+
+.landingRoot .stepsTimeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+  position: relative;
+}
+
+.landingRoot .stepsTimeline::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: var(--border);
+}
+
+.landingRoot .stepNode {
+  text-align: center;
+  position: relative;
+}
+
+.landingRoot .stepNum {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+  border: 1px solid var(--amber);
+  border-radius: 50%;
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: var(--amber);
+  position: relative;
+  z-index: 1;
+}
+
+.landingRoot .stepTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.landingRoot .stepDesc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── FEATURES SECTION ── */
+.landingRoot .featuresSection {
+  padding: 120px 48px;
+}
+
+.landingRoot .featuresGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.landingRoot .featureCard {
+  padding: 32px;
+  background: var(--paper);
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  transition: all 0.3s;
+}
+
+.landingRoot .featureCard:hover {
+  box-shadow: 0 8px 32px rgba(24,18,14,0.08);
+}
+
+.landingRoot .featureCard.large {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.landingRoot .featureIcon {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.landingRoot .featureTitle {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.landingRoot .featureDesc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ── THEMES SECTION ── */
+.landingRoot .themesSection {
+  padding: 80px 48px;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.landingRoot .themesHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.landingRoot .themesTitle {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.landingRoot .themesCount {
+  font-size: 14px;
+  color: rgba(249,245,239,0.5);
+}
+
+.landingRoot .themesGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.landingRoot .themeChip {
+  padding: 8px 20px;
+  font-size: 13px;
+  background: rgba(249,245,239,0.08);
+  border: 1px solid rgba(249,245,239,0.12);
+  border-radius: 100px;
+  color: rgba(249,245,239,0.7);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.landingRoot .themeChip:hover {
+  background: rgba(192,123,26,0.2);
+  border-color: rgba(192,123,26,0.3);
+  color: var(--paper);
+}
+
+/* ── POETRY SECTION ── */
+.landingRoot .poetrySection {
+  padding: 120px 48px;
+}
+
+.landingRoot .poetryInner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.landingRoot .poemCard {
+  background: var(--paper);
+  border: 0.5px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.landingRoot .poemLines {
+  padding: 32px 24px 20px;
+  border-bottom: 0.5px solid var(--border);
+}
+
+.landingRoot .poemLine {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px;
+  line-height: 2;
+  color: var(--ink);
+  letter-spacing: 2px;
+}
+
+.landingRoot .poemLine.muted {
+  font-size: 18px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.landingRoot .poemQuestion {
+  padding: 20px 24px;
+  font-size: 14px;
+  color: var(--muted);
+  background: rgba(24,18,14,0.02);
+}
+
+.landingRoot .poemMapBar {
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 0.5px solid var(--border);
+}
+
+.landingRoot .poemMapLabel {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.landingRoot .poemScorePreview {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--amber);
+}
+
+/* ── CTA SECTION ── */
+.landingRoot .ctaSection {
+  padding: 120px 48px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(24,18,14,0.02), rgba(24,18,14,0.06));
+}
+
+.landingRoot .ctaTitle {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.landingRoot .ctaSub {
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+.landingRoot .ctaButtons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+}
+
+.landingRoot .ctaBtnPrimary {
+  padding: 14px 32px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--ink);
+  border: none;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.landingRoot .ctaBtnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(24,18,14,0.2);
+}
+
+.landingRoot .ctaBtnOutline {
+  padding: 14px 32px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.landingRoot .ctaBtnOutline:hover {
+  background: rgba(24,18,14,0.04);
+}
+
+/* ── FOOTER ── */
+.landingRoot footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32px 48px;
+  border-top: 0.5px solid var(--border);
+}
+
+.landingRoot .footerBrand {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.landingRoot .footerLinks {
+  display: flex;
+  gap: 24px;
+}
+
+.landingRoot .footerLinks a {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.landingRoot .footerLinks a:hover {
+  color: var(--ink);
+}
+
+.landingRoot .footerNote {
+  font-size: 12px;
+  color: rgba(24,18,14,0.4);
+}
+
+/* ── ANIMATIONS ── */
+.landingRoot .visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.landingRoot .statItem,
+.landingRoot .sectionEyebrow,
+.landingRoot .painCard,
+.landingRoot .stepNode,
+.landingRoot .featureCard,
+.landingRoot .themeChip,
+.landingRoot .poemCard {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* ── VIDEO BG ── */
+.landingRoot .heroVideoBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.68;
+  filter: saturate(0.96) contrast(1.04);
+  z-index: 0;
+}
+
+.landingRoot .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(249,245,239,0.34), rgba(249,245,239,0.58)),
+    radial-gradient(ellipse at 50% 42%, rgba(249,245,239,0.2), rgba(249,245,239,0.62) 74%);
+}
+
+.landingRoot .heroGridLines,
+.landingRoot .heroContent,
+.landingRoot .heroScroll {
+  z-index: 1;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .landingRoot nav {
+    padding: 16px 24px;
+  }
+
+  .landingRoot .navLinks {
+    gap: 18px;
+  }
+
+  .landingRoot .hero {
+    min-height: 92vh;
+    padding: 104px 28px 72px;
+  }
+
+  .landingRoot .heroContent {
+    max-width: 680px;
+  }
+
+  .landingRoot .statsSection,
+  .landingRoot .painGrid,
+  .landingRoot .featuresGrid,
+  .landingRoot .poetryInner {
+    grid-template-columns: 1fr;
+  }
+
+  .landingRoot .problemSection,
+  .landingRoot .solutionSection,
+  .landingRoot .featuresSection,
+  .landingRoot .poetrySection {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  .landingRoot .statItem {
+    border-right: none;
+    border-bottom: 0.5px solid var(--border);
+    padding: 24px 0;
+  }
+
+  .landingRoot .statItem:last-child {
+    border-bottom: none;
+  }
+
+  .landingRoot .stepsTimeline {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .landingRoot .stepsTimeline::before {
+    display: none;
+  }
+
+  .landingRoot .featureCard.large {
+    grid-column: span 1;
+    grid-template-columns: 1fr;
+  }
+
+  .landingRoot .poetryInner {
+    gap: 36px;
+  }
+}
+
+@media (max-width: 640px) {
+  .landingRoot nav {
+    padding: 14px 18px;
+  }
+
+  .landingRoot .navBrand {
+    font-size: 20px;
+  }
+
+  .landingRoot .navLinks {
+    display: none;
+  }
+
+  .landingRoot .navCta {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+
+  .landingRoot .hero {
+    min-height: 92vh;
+    padding: 96px 20px 64px;
+  }
+
+  .landingRoot .heroEyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+  }
+
+  .landingRoot .heroTitle {
+    font-size: clamp(72px, 24vw, 98px);
+  }
+
+  .landingRoot .heroTitle::after {
+    width: 150px;
+    height: 6px;
+    margin-top: 14px;
+  }
+
+  .landingRoot .heroTitleEn {
+    font-size: 17px;
+    letter-spacing: 0.12em;
+  }
+
+  .landingRoot .heroDesc {
+    font-size: 14px;
+    line-height: 1.75;
+    margin-bottom: 34px;
+  }
+
+  .landingRoot .heroCtas,
+  .landingRoot .ctaButtons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .landingRoot .btnPrimary,
+  .landingRoot .btnSecondary,
+  .landingRoot .ctaBtnPrimary,
+  .landingRoot .ctaBtnOutline {
+    text-align: center;
+  }
+
+  .landingRoot .heroScroll {
+    display: none;
+  }
+
+  .landingRoot .statsSection {
+    padding-top: 42px;
+    padding-bottom: 42px;
+  }
+
+  .landingRoot .statNum {
+    font-size: 38px;
+  }
+
+  .landingRoot .problemSection,
+  .landingRoot .solutionSection,
+  .landingRoot .featuresSection,
+  .landingRoot .poetrySection {
+    padding-top: 76px;
+    padding-bottom: 76px;
+  }
+
+  .landingRoot .painCard,
+  .landingRoot .featureCard {
+    padding: 28px 22px;
+  }
+
+  .landingRoot .themesSection {
+    padding: 52px 20px;
+  }
+
+  .landingRoot .themesHeader {
+    display: block;
+  }
+
+  .landingRoot .themesCount {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .landingRoot .poemLines {
+    padding: 22px 18px 14px;
+  }
+
+  .landingRoot .poemLine {
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  .landingRoot .poemLine.muted {
+    font-size: 16px;
+  }
+
+  .landingRoot .poemQuestion {
+    margin-left: 18px;
+    margin-right: 18px;
+  }
+
+  .landingRoot .ctaSection {
+    padding: 92px 20px;
+  }
+
+  .landingRoot footer {
+    display: block;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .landingRoot .footerNote {
+    margin-top: 8px;
+  }
+}
+
+/* ── SLOGAN ── */
+.landingRoot .heroSlogan {
+  max-width: 760px;
+  margin: 0 auto 28px;
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(22px, 2.8vw, 34px);
+  font-weight: 900;
+  line-height: 1.45;
+  letter-spacing: 0.12em;
+  color: #8C5510;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUp 0.8s ease forwards 0.72s;
+  text-shadow:
+    0 1px 0 rgba(249,245,239,0.8),
+    0 10px 34px rgba(249,245,239,0.72);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── INTRO STRIP ── */
+.landingRoot .introStrip {
+  overflow: hidden;
+  padding: 20px 0;
+  background: var(--ink);
+}
+
+.landingRoot .stripTrack {
+  display: flex;
+  gap: 48px;
+  animation: stripScroll 30s linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes stripScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── PROGRESS BAR ── */
+.landingRoot .progressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--amber);
+  z-index: 101;
+  transition: width 0.1s;
+}
+
+/* ── PROV MINI GRID ── */
+.landingRoot .provGrid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 8px;
+  max-width: 400px;
+  margin: 24px auto 0;
+}
+
+.landingRoot .provMini {
+  padding: 8px;
+  font-size: 12px;
+  text-align: center;
+  background: rgba(249,245,239,0.05);
+  border: 1px solid rgba(249,245,239,0.08);
+  border-radius: 4px;
+  color: rgba(249,245,239,0.4);
+  transition: all 0.3s;
+}
+
+.landingRoot .provMini.lit {
+  background: rgba(192,123,26,0.2);
+  border-color: rgba(192,123,26,0.3);
+  color: var(--paper);
+}
+
+/* ── TECH STRIP ── */
+.landingRoot .techStrip {
+  padding: 32px 48px;
+  border-top: 0.5px solid var(--border);
+  border-bottom: 0.5px solid var(--border);
+}
+
+.landingRoot .techStripInner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.landingRoot .techItem {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+/* ── CONTACT SECTION ── */
+.landingRoot .contactSection {
+  padding: 80px 48px;
+  text-align: center;
+}
+
+.landingRoot .contactEmail {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
+  color: var(--amber);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.landingRoot .contactEmail:hover {
+  opacity: 0.7;
+}
